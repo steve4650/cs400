@@ -2,12 +2,12 @@ import java.util.List;
 import java.util.NoSuchElementException;
 
 /**
- * This ADT represents a directed graph data structure with only positive edge 
- * weights. Duplicate node values are not allowed.
+ * This ADT represents a directed graph data structure with only positive edge weights. Duplicate
+ * node values are not allowed.
  *
  * @param NodeType is the data type stored at each graph node
- * @param EdgeType is the numeric data type stored at each graph edge, with a 
- * doubleValue() method that always returns a value >0.0
+ * @param EdgeType is the numeric data type stored at each graph edge, with a doubleValue() method
+ *     that always returns a value >0.0
  */
 public interface GraphADT<NodeType, EdgeType extends Number> {
 
@@ -45,7 +45,7 @@ public interface GraphADT<NodeType, EdgeType extends Number> {
    * @return list of all node data
    */
   public List<NodeType> getAllNodes();
-  
+
   /**
    * Return the number of nodes in the graph.
    *

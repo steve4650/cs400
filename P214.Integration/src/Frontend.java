@@ -26,9 +26,9 @@ public class Frontend implements FrontendInterface {
   public String createHTMLShortestPathResponse(String start, String end) {
     String result =
         "<p id=\"start-label\">Start Location: "
-            + start
+            + start.replace("<", "").replace(">", "").replace("\"", "")
             + "</p><p id=\"end-label\">End Location: "
-            + end
+            + end.replace("<", "").replace(">", "").replace("\"", "")
             + "</p>";
     List<String> path = this.backend.findShortestPathLocations(start, end);
     if (path.size() == 0) {
@@ -64,7 +64,7 @@ public class Frontend implements FrontendInterface {
   public String createHTMLReachableWithinResponse(String start, double maxTime) {
     String result =
         "<p id=\"start-label\">From Location: "
-            + start
+            + start.replace("<", "").replace(">", "").replace("\"", "")
             + "</p><p id=\"time-label\">Time radius: "
             + maxTime
             + " minutes</p>";
