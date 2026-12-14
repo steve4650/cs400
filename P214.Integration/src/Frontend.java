@@ -47,6 +47,7 @@ public class Frontend implements FrontendInterface {
     for (Double time : times) {
       totalTime += time;
     }
+    totalTime /= 60.0;
     result += "<p id=\"total-time-label\">Total Time: " + totalTime + " minutes</p>";
     return result;
   }
@@ -70,7 +71,7 @@ public class Frontend implements FrontendInterface {
             + " minutes</p>";
     List<String> reachable;
     try {
-      reachable = this.backend.getReachableWithin(start, maxTime);
+      reachable = this.backend.getReachableWithin(start, maxTime * 60.0);
     } catch (NoSuchElementException e) {
       result += "<p>Error: Starting location does not exist.</p>";
       return result;

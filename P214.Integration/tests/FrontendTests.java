@@ -26,7 +26,7 @@ public class FrontendTests {
         frontend.createHTMLShortestPathResponse("Union South", "Computer Sciences and Statistics");
     Assertions.assertTrue(result.contains("Start Location: Union South"));
     Assertions.assertTrue(result.contains("End Location: Computer Sciences and Statistics"));
-    Assertions.assertTrue(result.contains("Total Time: 3.0 minutes"));
+    Assertions.assertTrue(result.contains("Total Time: 0.05 minutes"));
   }
 
   /*
@@ -49,7 +49,7 @@ public class FrontendTests {
     backend.loadDotFile("campus.dot");
     Frontend frontend = new Frontend(backend);
     String result = frontend.createHTMLShortestPathResponse("Union South", "Wendt Commons");
-    Assertions.assertTrue(result.contains("Total Time: 51.64 minutes"));
+    Assertions.assertTrue(result.contains("Total Time: " + (51.64 / 60.0) + " minutes"));
   }
 
   /** Test shortest path when no path exists. */
@@ -69,8 +69,9 @@ public class FrontendTests {
     Backend backend = new Backend(new DijkstraGraph<>());
     backend.loadDotFile("campus.dot");
     Frontend frontend = new Frontend(backend);
-    String result = frontend.createHTMLReachableWithinResponse("Union South", 160.0);
+    String result = frontend.createHTMLReachableWithinResponse("Union South", 1.0);
     Assertions.assertTrue(result.contains("Wendt Commons"));
+    Assertions.assertFalse(result.contains("Memorial Arch"));
   }
 
   /** Test reachable-within when the start location does not exist. */

@@ -74,8 +74,8 @@ public class BackendTests {
     Backend realBackend = loadCampusBackend();
     Frontend frontend = new Frontend(realBackend);
 
-    // ask for locations within 160 seconds of Union South
-    String html = frontend.createHTMLReachableWithinResponse("Union South", 160);
+    // ask for locations within 2.6 minutes (156 seconds) of Union South
+    String html = frontend.createHTMLReachableWithinResponse("Union South", 2.6);
 
     // result should be an unordered list
     assertTrue(html.contains("<ul>"));
@@ -117,7 +117,7 @@ public class BackendTests {
     // frontend should still find a campus path (146.2s direct edge)
     String html =
         frontend.createHTMLShortestPathResponse("Union South", "Computer Sceinces Building");
-    assertTrue(html.contains("Total Time: 146.2 minutes"));
+    assertTrue(html.contains("Total Time: " + (146.2 / 60.0) + " minutes"));
   }
 
   /**
