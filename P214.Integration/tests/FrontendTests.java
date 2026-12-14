@@ -1,3 +1,4 @@
+import java.io.IOException;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
@@ -39,5 +40,46 @@ public class FrontendTests {
     Assertions.assertTrue(result.contains("</p>"));
     Assertions.assertTrue(result.contains("Computer Sciences and Statistics"));
     Assertions.assertTrue(result.contains("Weeks Hall for Geological Sciences"));
+  }
+
+  /** Test shortest path. */
+  @Test
+  public void integration1() throws IOException {
+    Backend backend = new Backend(new DijkstraGraph<>());
+    backend.loadDotFile("campus.dot");
+    Frontend frontend = new Frontend(backend);
+    String result = frontend.createHTMLShortestPathResponse("Union South", "Wendt Commons");
+    Assertions.assertTrue(result.contains("Total Time: 51.64 minutes"));
+  }
+
+  /** Test shortest path when no path exists. */
+  @Test
+  public void integration2() throws IOException {
+    Backend backend = new Backend(new DijkstraGraph<>());
+    backend.loadDotFile("campus.dot");
+    Frontend frontend = new Frontend(backend);
+    String result =
+        frontend.createHTMLShortestPathResponse("Union South", "Nielsen Tennis Stadium");
+    Assertions.assertTrue(result.contains("No such path was found"));
+  }
+
+  /** Test reachable-within. */
+  @Test
+  public void integration3() throws IOException {
+    Backend backend = new Backend(new DijkstraGraph<>());
+    backend.loadDotFile("campus.dot");
+    Frontend frontend = new Frontend(backend);
+    String result = frontend.createHTMLReachableWithinResponse("Union South", 160.0);
+    Assertions.assertTrue(result.contains("Wendt Commons"));
+  }
+
+  /** Test reachable-within when the start location does not exist. */
+  @Test
+  public void integration4() throws IOException {
+    Backend backend = new Backend(new DijkstraGraph<>());
+    backend.loadDotFile("campus.dot");
+    Frontend frontend = new Frontend(backend);
+    String result = frontend.createHTMLReachableWithinResponse("Nowhere", 100.0);
+    Assertions.assertTrue(result.contains("Error: Starting location does not exist."));
   }
 }
