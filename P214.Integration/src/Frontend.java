@@ -31,7 +31,7 @@ public class Frontend implements FrontendInterface {
             + end.replace("<", "").replace(">", "").replace("\"", "")
             + "</p>";
     List<String> path = this.backend.findShortestPathLocations(start, end);
-    if (path.size() == 0) {
+    if (path.isEmpty()) {
       result +=
           "<p>No such path was found by our humble backend... you are searching for impossible"
               + " paths.</p>";
